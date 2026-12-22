@@ -19,7 +19,16 @@ Detailed instructions load only when they are needed, which keeps everyday use c
 
 ## Use it in a project
 
-1. Copy everything except `README.md` into the project with `cp -a`, which keeps the links. If the project already has any of these files, merge them by hand.
+1. From this folder, copy everything except `README.md` into the project:
+
+   ```bash
+   rsync -av --ignore-existing \
+     --exclude='/README.md' --exclude='/.git' --exclude='/plans' \
+     --exclude='/.claude/settings.local.json' \
+     ./ /path/to/your-project/
+   ```
+
+   This keeps the links and leaves files that already exist in the project unchanged. Add `--dry-run` to see what would be copied first. If the project already has one of these files, such as `AGENTS.md` or `.gitignore`, merge the template's version by hand.
 2. Fill in the "This project" section of `AGENTS.md`.
 3. Start Claude Code or Codex in the project and trust the folder when asked. Codex reads `.codex/` only in trusted projects.
 
