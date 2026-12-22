@@ -29,8 +29,21 @@ Detailed instructions load only when they are needed, which keeps everyday use c
 Draft a plan for adding CSV export.
 Execute the plan, and wait for my approval after each step.
 Execute the plan unattended.
+Continue the plan in plans/2026-01-15-csv-export.md.
 Write a report on the results of the last experiment.
 ```
+
+## Choose when it waits for you
+
+Say it in your request, or set the `Approval` line at the top of the plan:
+
+| Mode | When the agent waits |
+|---|---|
+| `each-step` | After every step |
+| `risky-only` (default) | After each risky step |
+| `end-only` | Only at the end, for unattended work |
+
+In every mode, it also stops when a step fails three times, and asks before committing, pushing or deleting data.
 
 ## Change it
 

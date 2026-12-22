@@ -9,9 +9,23 @@ You are the orchestrator: you hand out work, judge the results and keep the user
 
 ## Before starting
 
-1. Read the plan and confirm that the user has approved it.
-2. Run `git status`. If files the plan will change already have uncommitted edits, ask the user how to proceed.
-3. Continue from the first step that is not `accepted`.
+1. Read the plan and confirm that the user has approved it. Set its status to `in progress`.
+2. If the user's request names an approval mode, write it to the plan's `Approval` line. That line decides when to wait.
+3. Run `git status`. Uncommitted edits recorded in the plan, or in files listed under an `in progress` step, are earlier progress. If other files the plan will change have uncommitted edits, ask the user how to proceed.
+4. Continue from the first step that is not `accepted`, as described below.
+
+## Continuing earlier work
+
+The plan file and the repository are the record of progress. Use them to decide where to start:
+
+| Step status | What to do |
+|---|---|
+| `todo` | Start it normally. |
+| `in progress` | Look at its changes and run its checks. If they pass, continue with review and acceptance under the same attempt. Otherwise, start the next attempt with a fresh executor, and describe the existing changes in its brief. |
+| `awaiting approval` | Report the result and wait for the user. |
+| `stopped` | Tell the user what blocked it. Once they have decided how to proceed, record the decision and reset the attempts to 0. |
+
+Run the checks of the last accepted step once before building on it.
 
 ## For each step
 
@@ -22,8 +36,8 @@ Work on one step at a time.
 3. Run the step's checks yourself.
 4. For a `risky` step, send a brief to a fresh `reviewer`. Afterwards, compare `git status` and `git diff` with their state before the review to confirm that the files are unchanged.
 5. Accept the step when its checks pass and the reviewer, if used, returns `PASS`. Otherwise, retry.
-6. Record the status, changed files and evidence in the plan. Stage the step's files so that unstaged changes belong to the next step. If staging is unavailable, rely on the recorded file list.
-7. If the approval mode asks for it, report to the user and wait.
+6. Record the status, changed files, evidence and any failed attempts in the plan. Stage the step's files so that unstaged changes belong to the next step. If staging is unavailable, rely on the recorded file list.
+7. If the approval mode asks for it, set the step to `awaiting approval`, report to the user and wait. Set it to `accepted` once they approve.
 
 ## Briefs
 
@@ -38,7 +52,7 @@ Subagents start without this conversation, so the brief carries everything they 
 Each step gets three attempts in total, and each attempt changes something:
 
 1. A fresh executor at medium effort.
-2. The same executor, resumed with the exact failures or findings.
+2. The same executor, resumed with the exact failures or findings. In a new session, use a fresh executor with the original brief and those findings.
 3. A fresh executor at high effort, given the original brief and a short summary of what was tried and why it failed.
 
 If you did a `small` step yourself and it failed, continue at attempt 2 with a fresh executor.

@@ -56,7 +56,7 @@ What is included, and what is left for later.
 
 ### 1. <Outcome of the step>
 - Tier: standard
-- Status: todo | in progress | accepted | stopped
+- Status: todo | in progress | awaiting approval | accepted | stopped
 - Attempts: 0/3
 - Work: what to do, and the context needed to do it
 - Files: where to look and what is likely to change
