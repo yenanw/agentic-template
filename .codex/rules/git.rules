@@ -1,0 +1,8 @@
+# Ask the user before git actions that record or publish work.
+prefix_rule(
+    pattern = ["git", ["commit", "push"]],
+    decision = "prompt",
+    justification = "The user checks changes before they are committed or pushed.",
+    match = ["git commit -m message", "git push origin main"],
+    not_match = ["git status", "git diff"],
+)

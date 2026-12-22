@@ -1,0 +1,39 @@
+# Agentic template
+
+A starting point for projects where Claude Code or Codex does part of the work. It gives both tools the same instructions, so they plan, write code and report in the same way.
+
+## How it works
+
+You talk to one agent, the **orchestrator**. It drafts a plan, and once you approve, it carries the plan out. It does small steps itself and hands larger ones to an **executor**, a separate agent that sees only a written brief. A **reviewer**, which has not seen how the work was done, checks risky steps and the finished result. If a step fails three times, the orchestrator stops and reports to you.
+
+Detailed instructions load only when they are needed, which keeps everyday use cheap.
+
+## Contents
+
+| Path | Purpose |
+|---|---|
+| `AGENTS.md` | Short instructions loaded in every session. `CLAUDE.md` links to it. |
+| `.agents/skills/` | The guides: coding style, writing, planning and execution. `.claude/skills/` links to them. |
+| `.claude/`, `.codex/` | Each tool's agent definitions and settings. |
+| `plans/` | Plans and their progress. Created when needed and kept out of git. |
+
+## Use it in a project
+
+1. Copy everything except `README.md` into the project with `cp -a`, which keeps the links. If the project already has any of these files, merge them by hand.
+2. Fill in the "This project" section of `AGENTS.md`.
+3. Start Claude Code or Codex in the project and trust the folder when asked. Codex reads `.codex/` only in trusted projects.
+
+## Examples
+
+```text
+Draft a plan for adding CSV export.
+Execute the plan, and wait for my approval after each step.
+Execute the plan unattended.
+Write a report on the results of the last experiment.
+```
+
+## Change it
+
+- Edit guides in `.agents/skills/`; both tools pick up the change.
+- Agent instructions exist once per tool, in `.claude/agents/` and `.codex/agents/`. Change both together.
+- The executor's effort is set in `.claude/agents/executor.md` and `.codex/config.toml`.
